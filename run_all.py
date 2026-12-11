@@ -44,7 +44,8 @@ CONFIGS = {
 
 TEST_COLUMNS = [("relation_swap", "Relation swap (mix)"), ("relation_swap[word]", "↳ word"),
                 ("relation_swap[objects]", "↳ objects"), ("colour_swap", "Colour swap"),
-                ("unseen_colour_swap", "Unseen: colour swap"), ("unseen_colour_change", "Unseen: colour change")]
+                ("unseen_colour_swap", "Unseen: colour swap"), ("unseen_colour_swap[1 held-out]", "↳ 1 held-out"),
+                ("unseen_colour_swap[2 held-out]", "↳ 2 held-out"), ("unseen_colour_change", "Unseen: colour change")]
 RETRIEVAL_COLUMNS = [("t2i_R@1", "T→I R@1"), ("t2i_R@5", "T→I R@5"), ("i2t_R@1", "I→T R@1"), ("i2t_R@5", "I→T R@5")]
 
 
@@ -87,6 +88,9 @@ def write_summary():
              "|---" * (len(RETRIEVAL_COLUMNS) + 1) + "|"]
     for enc, s in ret["summary"].items():
         lines.append(f"| {enc} | " + " | ".join(fmt(s[k]) for k, _ in RETRIEVAL_COLUMNS) + " |")
+
+    lines += ["", f"Order-blind ceiling for Recall@1 (best possible score for a model that only sees which words "
+              f"a caption contains): {100 * ret['order_blind_ceiling_R@1']:.1f}."]
 
     sizes = ", ".join(f"{k} {v}" for k, v in tst["protocol"]["n_examples"].items())
     lines += ["", "## Two-caption tests (chance = 50)", "", f"Examples per test: {sizes}.", "",

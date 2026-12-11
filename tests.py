@@ -35,7 +35,7 @@ import numpy as np
 
 from data import (COLOURS, HELD_OUT, Scene, load_split,
                   relation_swap_objects, relation_swap_word)
-from evaluate import RESULTS_DIR, embed_images, embed_texts, mean_std
+from evaluate import RESULTS_DIR, TIE_TOL, embed_images, embed_texts, mean_std
 from train import DATA_DIR, RUNS_DIR, load_model
 
 N_EXAMPLES = 500
@@ -67,6 +67,14 @@ def held_out_colour_change(scene: Scene, rng: np.random.Generator) -> str:
 
 def true_captions(scene: Scene) -> set[str]:
     return {replace(scene, a_first=True).caption, replace(scene, a_first=False).caption}
+
+
+def n_held_out(scene: Scene) -> int:
+    """How many of the scene's two objects are held out (1 or 2 in test_unseen). With 2
+    (a green square and a yellow triangle), the colour swap turns BOTH into familiar
+    objects (green triangle, yellow square), so a preference for familiar words pulls
+    toward the altered caption."""
+    return sum(obj in HELD_OUT for obj in ((scene.colour_a, scene.shape_a), (scene.colour_b, scene.shape_b)))
 
 
 def colour_swap_eligible(scene: Scene, allow_held_out_in_alteration: bool) -> bool:
@@ -113,7 +121,8 @@ def build_tests(n=N_EXAMPLES, seed=TEST_SEED):
     # 3. colour swap on images containing a held-out object
     idx = pick([i for i, s in enumerate(unseen_scenes) if colour_swap_eligible(s, allow_held_out_in_alteration=True)])
     tests["unseen_colour_swap"] = dict(images=unseen_images[idx], scenes=[unseen_scenes[i] for i in idx],
-                                       altered=[colour_swap(unseen_scenes[i]) for i in idx])
+                                       altered=[colour_swap(unseen_scenes[i]) for i in idx],
+                                       n_held_out=[n_held_out(unseen_scenes[i]) for i in idx])
 
     # 4. change the colour of the held-out object (drawn after tests 1-3 so they are unchanged)
     idx = pick(np.arange(len(unseen_scenes)))
@@ -130,9 +139,6 @@ def build_tests(n=N_EXAMPLES, seed=TEST_SEED):
 # ---------------------------------------------------------------------------
 # Scoring
 # ---------------------------------------------------------------------------
-
-TIE_TOL = 1e-5  # bag of words: same words summed in a different order differ by ~1e-7 (float rounding)
-
 
 def score(model, test):
     """Per-example credit: 1 if true caption wins, 0 if altered wins, 0.5 on a tie
@@ -155,6 +161,10 @@ def run_tests(model, tests):
             v = np.array(t["variant"])
             out["relation_swap[word]"] = float(credit[v == "word"].mean())
             out["relation_swap[objects]"] = float(credit[v == "objects"].mean())
+        if name == "unseen_colour_swap":  # extra breakdown, not a separate test
+            n = np.array(t["n_held_out"])
+            out["unseen_colour_swap[1 held-out]"] = float(credit[n == 1].mean())
+            out["unseen_colour_swap[2 held-out]"] = float(credit[n == 2].mean())
     return out
 
 
@@ -194,6 +204,7 @@ def main(encoders, out_name):
     RESULTS_DIR.mkdir(exist_ok=True)
     tests = build_tests()
     sizes = {k: len(v["scenes"]) for k, v in tests.items()}
+    sizes["unseen_colour_swap[2 held-out]"] = int(sum(n == 2 for n in tests["unseen_colour_swap"]["n_held_out"]))
     print("examples per test:", sizes)
 
     per_run, summary = {}, {}

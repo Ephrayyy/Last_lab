@@ -5,3 +5,8 @@ data/*.npz
 data/*.json
 # Exploration runs: keep logs, configs and README, not the weights
 runs/exploration/**/model.pt
+
+# OS / editor files
+.DS_Store
+.Rhistory
+~$*

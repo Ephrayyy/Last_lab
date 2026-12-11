@@ -4,7 +4,8 @@
       "relation_swap": 500,
       "colour_swap": 500,
       "unseen_colour_swap": 500,
-      "unseen_colour_change": 500
+      "unseen_colour_change": 500,
+      "unseen_colour_swap[2 held-out]": 81
     },
     "test_seed": 4321,
     "seeds": [
@@ -23,6 +24,8 @@
       "relation_swap[objects]": 1.0,
       "colour_swap": 1.0,
       "unseen_colour_swap": 0.9980000257492065,
+      "unseen_colour_swap[1 held-out]": 1.0,
+      "unseen_colour_swap[2 held-out]": 0.9876543283462524,
       "unseen_colour_change": 0.9980000257492065
     },
     "transformer_seed1": {
@@ -31,6 +34,8 @@
       "relation_swap[objects]": 1.0,
       "colour_swap": 1.0,
       "unseen_colour_swap": 0.972000002861023,
+      "unseen_colour_swap[1 held-out]": 1.0,
+      "unseen_colour_swap[2 held-out]": 0.8271604776382446,
       "unseen_colour_change": 0.9940000176429749
     },
     "transformer_seed2": {
@@ -39,6 +44,8 @@
       "relation_swap[objects]": 1.0,
       "colour_swap": 1.0,
       "unseen_colour_swap": 0.9980000257492065,
+      "unseen_colour_swap[1 held-out]": 0.9976133704185486,
+      "unseen_colour_swap[2 held-out]": 1.0,
       "unseen_colour_change": 0.9959999918937683
     },
     "bow_seed0": {
@@ -47,6 +54,8 @@
       "relation_swap[objects]": 0.5,
       "colour_swap": 0.5,
       "unseen_colour_swap": 0.5,
+      "unseen_colour_swap[1 held-out]": 0.5,
+      "unseen_colour_swap[2 held-out]": 0.5,
       "unseen_colour_change": 0.9959999918937683
     },
     "bow_seed1": {
@@ -55,6 +64,8 @@
       "relation_swap[objects]": 0.5,
       "colour_swap": 0.5,
       "unseen_colour_swap": 0.5,
+      "unseen_colour_swap[1 held-out]": 0.5,
+      "unseen_colour_swap[2 held-out]": 0.5,
       "unseen_colour_change": 0.9980000257492065
     },
     "bow_seed2": {
@@ -63,30 +74,38 @@
       "relation_swap[objects]": 0.5,
       "colour_swap": 0.5,
       "unseen_colour_swap": 0.5,
+      "unseen_colour_swap[1 held-out]": 0.5,
+      "unseen_colour_swap[2 held-out]": 0.5,
       "unseen_colour_change": 0.9819999933242798
     },
     "plateau_seed0": {
-      "relation_swap": 0.4830000102519989,
+      "relation_swap": 0.48399999737739563,
       "relation_swap[word]": 0.4918699264526367,
-      "relation_swap[objects]": 0.47440946102142334,
-      "colour_swap": 0.460999995470047,
+      "relation_swap[objects]": 0.4763779640197754,
+      "colour_swap": 0.4620000123977661,
       "unseen_colour_swap": 0.5289999842643738,
+      "unseen_colour_swap[1 held-out]": 0.5286396145820618,
+      "unseen_colour_swap[2 held-out]": 0.5308641791343689,
       "unseen_colour_change": 0.9919999837875366
     },
     "plateau_seed1": {
       "relation_swap": 0.5289999842643738,
       "relation_swap[word]": 0.5284552574157715,
       "relation_swap[objects]": 0.5295275449752808,
-      "colour_swap": 0.5299999713897705,
+      "colour_swap": 0.531000018119812,
       "unseen_colour_swap": 0.5189999938011169,
+      "unseen_colour_swap[1 held-out]": 0.5238663554191589,
+      "unseen_colour_swap[2 held-out]": 0.4938271641731262,
       "unseen_colour_change": 0.9779999852180481
     },
     "plateau_seed2": {
-      "relation_swap": 0.527999997138977,
+      "relation_swap": 0.5289999842643738,
       "relation_swap[word]": 0.5203251838684082,
-      "relation_swap[objects]": 0.5354330539703369,
+      "relation_swap[objects]": 0.537401556968689,
       "colour_swap": 0.48500001430511475,
       "unseen_colour_swap": 0.5199999809265137,
+      "unseen_colour_swap[1 held-out]": 0.5226730108261108,
+      "unseen_colour_swap[2 held-out]": 0.5061728358268738,
       "unseen_colour_change": 0.9779999852180481
     },
     "plateau_hn_seed0": {
@@ -95,6 +114,8 @@
       "relation_swap[objects]": 0.49409449100494385,
       "colour_swap": 0.4659999907016754,
       "unseen_colour_swap": 0.5049999952316284,
+      "unseen_colour_swap[1 held-out]": 0.5083532333374023,
+      "unseen_colour_swap[2 held-out]": 0.48765432834625244,
       "unseen_colour_change": 0.9860000014305115
     },
     "plateau_hn_seed1": {
@@ -103,6 +124,8 @@
       "relation_swap[objects]": 0.5255905389785767,
       "colour_swap": 0.5170000195503235,
       "unseen_colour_swap": 0.5070000290870667,
+      "unseen_colour_swap[1 held-out]": 0.5107398629188538,
+      "unseen_colour_swap[2 held-out]": 0.48765432834625244,
       "unseen_colour_change": 0.984000027179718
     },
     "plateau_hn_seed2": {
@@ -111,6 +134,8 @@
       "relation_swap[objects]": 0.5078740119934082,
       "colour_swap": 0.48500001430511475,
       "unseen_colour_swap": 0.5350000262260437,
+      "unseen_colour_swap[1 held-out]": 0.5346062183380127,
+      "unseen_colour_swap[2 held-out]": 0.5370370149612427,
       "unseen_colour_change": 0.9800000190734863
     },
     "plateau30_seed0": {
@@ -119,6 +144,8 @@
       "relation_swap[objects]": 0.9685039520263672,
       "colour_swap": 0.8629999756813049,
       "unseen_colour_swap": 0.671999990940094,
+      "unseen_colour_swap[1 held-out]": 0.7279236316680908,
+      "unseen_colour_swap[2 held-out]": 0.3827160596847534,
       "unseen_colour_change": 0.9779999852180481
     },
     "plateau30_seed1": {
@@ -127,6 +154,8 @@
       "relation_swap[objects]": 1.0,
       "colour_swap": 1.0,
       "unseen_colour_swap": 0.9120000004768372,
+      "unseen_colour_swap[1 held-out]": 0.9856801629066467,
+      "unseen_colour_swap[2 held-out]": 0.5308641791343689,
       "unseen_colour_change": 0.9940000176429749
     },
     "plateau30_seed2": {
@@ -135,6 +164,8 @@
       "relation_swap[objects]": 0.6122047305107117,
       "colour_swap": 0.6029999852180481,
       "unseen_colour_swap": 0.5049999952316284,
+      "unseen_colour_swap[1 held-out]": 0.5035799741744995,
+      "unseen_colour_swap[2 held-out]": 0.5123456716537476,
       "unseen_colour_change": 0.9739999771118164
     },
     "plateau30_hn_seed0": {
@@ -143,6 +174,8 @@
       "relation_swap[objects]": 1.0,
       "colour_swap": 1.0,
       "unseen_colour_swap": 0.8600000143051147,
+      "unseen_colour_swap[1 held-out]": 0.9665871262550354,
+      "unseen_colour_swap[2 held-out]": 0.3086419701576233,
       "unseen_colour_change": 0.9959999918937683
     },
     "plateau30_hn_seed1": {
@@ -151,6 +184,8 @@
       "relation_swap[objects]": 1.0,
       "colour_swap": 1.0,
       "unseen_colour_swap": 0.9259999990463257,
+      "unseen_colour_swap[1 held-out]": 0.9785202741622925,
+      "unseen_colour_swap[2 held-out]": 0.654321014881134,
       "unseen_colour_change": 0.9919999837875366
     },
     "plateau30_hn_seed2": {
@@ -159,6 +194,8 @@
       "relation_swap[objects]": 0.9881889820098877,
       "colour_swap": 1.0,
       "unseen_colour_swap": 1.0,
+      "unseen_colour_swap[1 held-out]": 1.0,
+      "unseen_colour_swap[2 held-out]": 1.0,
       "unseen_colour_change": 0.9959999918937683
     }
   },
@@ -183,6 +220,14 @@
       "unseen_colour_swap": [
         0.9893333514531454,
         0.015011120213429228
+      ],
+      "unseen_colour_swap[1 held-out]": [
+        0.9992044568061829,
+        0.0013779212313068988
+      ],
+      "unseen_colour_swap[2 held-out]": [
+        0.9382716019948324,
+        0.09642284671686666
       ],
       "unseen_colour_change": [
         0.9960000117619833,
@@ -210,6 +255,14 @@
         0.5,
         0.0
       ],
+      "unseen_colour_swap[1 held-out]": [
+        0.5,
+        0.0
+      ],
+      "unseen_colour_swap[2 held-out]": [
+        0.5,
+        0.0
+      ],
       "unseen_colour_change": [
         0.9920000036557516,
         0.008717808717096358
@@ -217,24 +270,32 @@
     },
     "plateau": {
       "relation_swap": [
-        0.5133333305517832,
-        0.026274183790742606
+        0.5139999886353811,
+        0.025980754542726463
       ],
       "relation_swap[word]": [
         0.5135501225789388,
         0.019210614306356184
       ],
       "relation_swap[objects]": [
-        0.513123353322347,
-        0.03365698815904819
+        0.5144356886545817,
+        0.0331932646707452
       ],
       "colour_swap": [
-        0.4919999937216441,
-        0.035028544832814305
+        0.49266668160756427,
+        0.03513308324151794
       ],
       "unseen_colour_swap": [
         0.5226666529973348,
         0.005507568180810837
+      ],
+      "unseen_colour_swap[1 held-out]": [
+        0.5250596602757772,
+        0.003157225436321177
+      ],
+      "unseen_colour_swap[2 held-out]": [
+        0.5102880597114563,
+        0.01885832495278961
       ],
       "unseen_colour_change": [
         0.9826666514078776,
@@ -262,6 +323,14 @@
         0.515666683514913,
         0.016773003283409027
       ],
+      "unseen_colour_swap[1 held-out]": [
+        0.517899771531423,
+        0.01451733528805561
+      ],
+      "unseen_colour_swap[2 held-out]": [
+        0.5041152238845825,
+        0.02851110741047154
+      ],
       "unseen_colour_change": [
         0.9833333492279053,
         0.003055043647761548
@@ -288,6 +357,14 @@
         0.6963333288828532,
         0.20458820730671987
       ],
+      "unseen_colour_swap[1 held-out]": [
+        0.7390612562497457,
+        0.24124299576336802
+      ],
+      "unseen_colour_swap[2 held-out]": [
+        0.47530863682429,
+        0.08072033687883881
+      ],
       "unseen_colour_change": [
         0.9819999933242798,
         0.010583026691331482
@@ -313,6 +390,14 @@
       "unseen_colour_swap": [
         0.9286666711171468,
         0.07003807788333423
+      ],
+      "unseen_colour_swap[1 held-out]": [
+        0.981702466805776,
+        0.01693221177192798
+      ],
+      "unseen_colour_swap[2 held-out]": [
+        0.6543209950129191,
+        0.3456790149211888
       ],
       "unseen_colour_change": [
         0.9946666558583578,

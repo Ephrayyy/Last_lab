@@ -19,6 +19,7 @@ Protocol
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -80,10 +81,22 @@ def make_galleries(scenes, n_galleries=N_GALLERIES, size=GALLERY_SIZE, seed=GALL
     return galleries
 
 
+TIE_TOL = 1e-5  # bag of words: same words summed in a different order differ by ~1e-7 (float rounding)
+
+
 def recall_at_k(sim: torch.Tensor, ks=(1, 5)):
-    """sim[q, g]: similarity of query q to gallery item g; the correct item for q is g = q."""
-    ranks = (sim > sim.diag()[:, None]).sum(1)  # number of items strictly better than the right one
-    return {k: float((ranks < k).float().mean()) for k in ks}
+    """sim[q, g]: similarity of query q to gallery item g; the correct item for q is g = q.
+
+    Ties are broken at random, in expectation. With a bag of words, two captions with the
+    same words get the same embedding, so their similarities differ only by float rounding
+    (~1e-7); a strict ">" would let that noise decide, and change from run to run. Items
+    within TIE_TOL of the correct one count as tied with it: if `better` items are clearly
+    above and `ties` are tied, the correct item is equally likely to sit at any of the ranks
+    better .. better + ties, so P(rank < k) = clip((k - better) / (ties + 1), 0, 1)."""
+    diff = sim - sim.diag()[:, None]
+    better = (diff > TIE_TOL).sum(1).float()
+    ties = (diff.abs() <= TIE_TOL).sum(1).float() - 1  # minus the correct item itself
+    return {k: float(((k - better) / (ties + 1)).clamp(0, 1).mean()) for k in ks}
 
 
 def retrieval(model, images, scenes, galleries):
@@ -96,6 +109,25 @@ def retrieval(model, images, scenes, galleries):
         out["t2i_R@1"].append(t2i[1]); out["t2i_R@5"].append(t2i[5])
         out["i2t_R@1"].append(i2t[1]); out["i2t_R@5"].append(i2t[5])
     return {k: float(np.mean(v)) for k, v in out.items()}
+
+
+def order_blind_ceiling(scenes, galleries):
+    """Best Recall@1 any model can reach if it only sees WHICH words a caption contains.
+    Such a model cannot tell apart gallery items whose captions have the same multiset of
+    words (e.g. the mirrored scene, "B left of A"), so with n indistinguishable candidates
+    it gets 1/n. Same value in both directions."""
+    def bag(caption):
+        return tuple(sorted(caption.split()))
+
+    def true_bags(s):  # an image is described by "A rel B" and "B rel' A"
+        return {bag(replace(s, a_first=True).caption), bag(replace(s, a_first=False).caption)}
+
+    vals = []
+    for g in galleries:
+        for q in g:
+            n = sum(bag(scenes[q].caption) in true_bags(scenes[j]) for j in g)
+            vals.append(1 / n)
+    return float(np.mean(vals))
 
 
 # ---------------------------------------------------------------------------
@@ -163,6 +195,7 @@ def main(encoders=TEXT_ENCODERS):
     with open(RESULTS_DIR / "retrieval.json", "w") as f:
         json.dump({"protocol": dict(gallery_size=GALLERY_SIZE, n_galleries=N_GALLERIES, gallery_seed=GALLERY_SEED,
                                     seeds=SEEDS, split="test_seen", spread="sample std over seeds"),
+                   "order_blind_ceiling_R@1": order_blind_ceiling(scenes, galleries),
                    "per_run": per_run, "summary": summary}, f, indent=2)
 
     print(f"\nRetrieval on test_seen, gallery of {GALLERY_SIZE} distinct scenes, "

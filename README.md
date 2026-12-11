@@ -31,6 +31,7 @@ python run_all.py --force       # retrain everything even if runs/ exists
 | `evaluate.py` | Step 3: Recall@1/5, text→image and image→text, gallery of 100 |
 | `tests.py` | Step 4: the two-caption tests |
 | `run_all.py` | Runs everything above and writes `results/summary.md` |
+| `report/` | Write-up (`writeup.docx`) and `make_figures.py`, which draws its two figures from the trained models |
 
 ## Data
 
@@ -54,7 +55,7 @@ one-cycle schedule.
 
 ## Evaluation protocol
 
-- **Retrieval**: 100 `test_seen` images of 100 different scenes, so each query has exactly one correct match. The score is averaged over 10 such galleries (fixed seed).
+- **Retrieval**: 100 `test_seen` images of 100 different scenes, so each query has exactly one correct match. The score is averaged over 10 such galleries (fixed seed). Ties (similarities within 1e-5, e.g. two bag-of-words captions with the same words) are broken at random in expectation: a correct item tied with *t* others at the top counts 1/(*t*+1) for Recall@1.
 - **Two-caption tests**: 500 examples per test, the same examples for every model. The model must give the true caption a higher cosine similarity than the altered one. Chance is 50%. A tie, when the two captions get the same embedding, counts as 0.5.
   1. *Relation swap* (`test_seen`): 50/50 mix of "A left of B" → "A right of B" and "A left of B" → "B left of A".
   2. *Colour swap* (`test_seen`): the two objects exchange colours. Only scenes with different colours and different shapes, where the swap creates no held-out object.
