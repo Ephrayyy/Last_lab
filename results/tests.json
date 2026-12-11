@@ -1,0 +1,323 @@
+{
+  "protocol": {
+    "n_examples": {
+      "relation_swap": 500,
+      "colour_swap": 500,
+      "unseen_colour_swap": 500,
+      "unseen_colour_change": 500
+    },
+    "test_seed": 4321,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "chance": 0.5,
+    "tie": "counts 0.5",
+    "spread": "sample std over seeds"
+  },
+  "per_run": {
+    "transformer_seed0": {
+      "relation_swap": 1.0,
+      "relation_swap[word]": 1.0,
+      "relation_swap[objects]": 1.0,
+      "colour_swap": 1.0,
+      "unseen_colour_swap": 0.9980000257492065,
+      "unseen_colour_change": 0.9980000257492065
+    },
+    "transformer_seed1": {
+      "relation_swap": 1.0,
+      "relation_swap[word]": 1.0,
+      "relation_swap[objects]": 1.0,
+      "colour_swap": 1.0,
+      "unseen_colour_swap": 0.972000002861023,
+      "unseen_colour_change": 0.9940000176429749
+    },
+    "transformer_seed2": {
+      "relation_swap": 1.0,
+      "relation_swap[word]": 1.0,
+      "relation_swap[objects]": 1.0,
+      "colour_swap": 1.0,
+      "unseen_colour_swap": 0.9980000257492065,
+      "unseen_colour_change": 0.9959999918937683
+    },
+    "bow_seed0": {
+      "relation_swap": 0.5239999890327454,
+      "relation_swap[word]": 0.5487805008888245,
+      "relation_swap[objects]": 0.5,
+      "colour_swap": 0.5,
+      "unseen_colour_swap": 0.5,
+      "unseen_colour_change": 0.9959999918937683
+    },
+    "bow_seed1": {
+      "relation_swap": 0.5139999985694885,
+      "relation_swap[word]": 0.5284552574157715,
+      "relation_swap[objects]": 0.5,
+      "colour_swap": 0.5,
+      "unseen_colour_swap": 0.5,
+      "unseen_colour_change": 0.9980000257492065
+    },
+    "bow_seed2": {
+      "relation_swap": 0.5019999742507935,
+      "relation_swap[word]": 0.5040650367736816,
+      "relation_swap[objects]": 0.5,
+      "colour_swap": 0.5,
+      "unseen_colour_swap": 0.5,
+      "unseen_colour_change": 0.9819999933242798
+    },
+    "plateau_seed0": {
+      "relation_swap": 0.4830000102519989,
+      "relation_swap[word]": 0.4918699264526367,
+      "relation_swap[objects]": 0.47440946102142334,
+      "colour_swap": 0.460999995470047,
+      "unseen_colour_swap": 0.5289999842643738,
+      "unseen_colour_change": 0.9919999837875366
+    },
+    "plateau_seed1": {
+      "relation_swap": 0.5289999842643738,
+      "relation_swap[word]": 0.5284552574157715,
+      "relation_swap[objects]": 0.5295275449752808,
+      "colour_swap": 0.5299999713897705,
+      "unseen_colour_swap": 0.5189999938011169,
+      "unseen_colour_change": 0.9779999852180481
+    },
+    "plateau_seed2": {
+      "relation_swap": 0.527999997138977,
+      "relation_swap[word]": 0.5203251838684082,
+      "relation_swap[objects]": 0.5354330539703369,
+      "colour_swap": 0.48500001430511475,
+      "unseen_colour_swap": 0.5199999809265137,
+      "unseen_colour_change": 0.9779999852180481
+    },
+    "plateau_hn_seed0": {
+      "relation_swap": 0.48399999737739563,
+      "relation_swap[word]": 0.47357723116874695,
+      "relation_swap[objects]": 0.49409449100494385,
+      "colour_swap": 0.4659999907016754,
+      "unseen_colour_swap": 0.5049999952316284,
+      "unseen_colour_change": 0.9860000014305115
+    },
+    "plateau_hn_seed1": {
+      "relation_swap": 0.5189999938011169,
+      "relation_swap[word]": 0.5121951103210449,
+      "relation_swap[objects]": 0.5255905389785767,
+      "colour_swap": 0.5170000195503235,
+      "unseen_colour_swap": 0.5070000290870667,
+      "unseen_colour_change": 0.984000027179718
+    },
+    "plateau_hn_seed2": {
+      "relation_swap": 0.49399998784065247,
+      "relation_swap[word]": 0.4796747863292694,
+      "relation_swap[objects]": 0.5078740119934082,
+      "colour_swap": 0.48500001430511475,
+      "unseen_colour_swap": 0.5350000262260437,
+      "unseen_colour_change": 0.9800000190734863
+    },
+    "plateau30_seed0": {
+      "relation_swap": 0.9760000109672546,
+      "relation_swap[word]": 0.9837398529052734,
+      "relation_swap[objects]": 0.9685039520263672,
+      "colour_swap": 0.8629999756813049,
+      "unseen_colour_swap": 0.671999990940094,
+      "unseen_colour_change": 0.9779999852180481
+    },
+    "plateau30_seed1": {
+      "relation_swap": 1.0,
+      "relation_swap[word]": 1.0,
+      "relation_swap[objects]": 1.0,
+      "colour_swap": 1.0,
+      "unseen_colour_swap": 0.9120000004768372,
+      "unseen_colour_change": 0.9940000176429749
+    },
+    "plateau30_seed2": {
+      "relation_swap": 0.6570000052452087,
+      "relation_swap[word]": 0.7032520174980164,
+      "relation_swap[objects]": 0.6122047305107117,
+      "colour_swap": 0.6029999852180481,
+      "unseen_colour_swap": 0.5049999952316284,
+      "unseen_colour_change": 0.9739999771118164
+    },
+    "plateau30_hn_seed0": {
+      "relation_swap": 1.0,
+      "relation_swap[word]": 1.0,
+      "relation_swap[objects]": 1.0,
+      "colour_swap": 1.0,
+      "unseen_colour_swap": 0.8600000143051147,
+      "unseen_colour_change": 0.9959999918937683
+    },
+    "plateau30_hn_seed1": {
+      "relation_swap": 1.0,
+      "relation_swap[word]": 1.0,
+      "relation_swap[objects]": 1.0,
+      "colour_swap": 1.0,
+      "unseen_colour_swap": 0.9259999990463257,
+      "unseen_colour_change": 0.9919999837875366
+    },
+    "plateau30_hn_seed2": {
+      "relation_swap": 0.9660000205039978,
+      "relation_swap[word]": 0.9430894255638123,
+      "relation_swap[objects]": 0.9881889820098877,
+      "colour_swap": 1.0,
+      "unseen_colour_swap": 1.0,
+      "unseen_colour_change": 0.9959999918937683
+    }
+  },
+  "summary": {
+    "transformer": {
+      "relation_swap": [
+        1.0,
+        0.0
+      ],
+      "relation_swap[word]": [
+        1.0,
+        0.0
+      ],
+      "relation_swap[objects]": [
+        1.0,
+        0.0
+      ],
+      "colour_swap": [
+        1.0,
+        0.0
+      ],
+      "unseen_colour_swap": [
+        0.9893333514531454,
+        0.015011120213429228
+      ],
+      "unseen_colour_change": [
+        0.9960000117619833,
+        0.0020000040531898593
+      ]
+    },
+    "bow": {
+      "relation_swap": [
+        0.5133333206176758,
+        0.011015148987648805
+      ],
+      "relation_swap[word]": [
+        0.5271002650260925,
+        0.022388505667869447
+      ],
+      "relation_swap[objects]": [
+        0.5,
+        0.0
+      ],
+      "colour_swap": [
+        0.5,
+        0.0
+      ],
+      "unseen_colour_swap": [
+        0.5,
+        0.0
+      ],
+      "unseen_colour_change": [
+        0.9920000036557516,
+        0.008717808717096358
+      ]
+    },
+    "plateau": {
+      "relation_swap": [
+        0.5133333305517832,
+        0.026274183790742606
+      ],
+      "relation_swap[word]": [
+        0.5135501225789388,
+        0.019210614306356184
+      ],
+      "relation_swap[objects]": [
+        0.513123353322347,
+        0.03365698815904819
+      ],
+      "colour_swap": [
+        0.4919999937216441,
+        0.035028544832814305
+      ],
+      "unseen_colour_swap": [
+        0.5226666529973348,
+        0.005507568180810837
+      ],
+      "unseen_colour_change": [
+        0.9826666514078776,
+        0.008082902942748575
+      ]
+    },
+    "plateau_hn": {
+      "relation_swap": [
+        0.49899999300638836,
+        0.018027755716066414
+      ],
+      "relation_swap[word]": [
+        0.4884823759396871,
+        0.020760909749202364
+      ],
+      "relation_swap[objects]": [
+        0.5091863473256429,
+        0.0157889812054964
+      ],
+      "colour_swap": [
+        0.4893333415190379,
+        0.02577467806196479
+      ],
+      "unseen_colour_swap": [
+        0.515666683514913,
+        0.016773003283409027
+      ],
+      "unseen_colour_change": [
+        0.9833333492279053,
+        0.003055043647761548
+      ]
+    },
+    "plateau30": {
+      "relation_swap": [
+        0.8776666720708212,
+        0.19147932853009836
+      ],
+      "relation_swap[word]": [
+        0.8956639568010966,
+        0.1668318431405249
+      ],
+      "relation_swap[objects]": [
+        0.8602362275123596,
+        0.21537808126211036
+      ],
+      "colour_swap": [
+        0.821999986966451,
+        0.20165069362682866
+      ],
+      "unseen_colour_swap": [
+        0.6963333288828532,
+        0.20458820730671987
+      ],
+      "unseen_colour_change": [
+        0.9819999933242798,
+        0.010583026691331482
+      ]
+    },
+    "plateau30_hn": {
+      "relation_swap": [
+        0.9886666735013326,
+        0.019629897314458626
+      ],
+      "relation_swap[word]": [
+        0.9810298085212708,
+        0.03285733547046923
+      ],
+      "relation_swap[objects]": [
+        0.9960629940032959,
+        0.006819094415994852
+      ],
+      "colour_swap": [
+        1.0,
+        0.0
+      ],
+      "unseen_colour_swap": [
+        0.9286666711171468,
+        0.07003807788333423
+      ],
+      "unseen_colour_change": [
+        0.9946666558583578,
+        0.0023094057568935514
+      ]
+    }
+  }
+}

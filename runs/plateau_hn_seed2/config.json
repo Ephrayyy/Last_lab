@@ -1,0 +1,10 @@
+{
+  "text": "transformer",
+  "seed": 2,
+  "epochs": 10,
+  "batch_size": 256,
+  "lr": 0.001,
+  "n_params": 855297,
+  "pos_std": 0.02,
+  "hard_negatives": "relation"
+}

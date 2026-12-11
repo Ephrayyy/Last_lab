@@ -1,0 +1,8 @@
+{
+  "text": "transformer",
+  "seed": 3,
+  "epochs": 40,
+  "batch_size": 64,
+  "lr": 0.001,
+  "n_params": 855297
+}
