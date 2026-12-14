@@ -1,6 +1,6 @@
 """Figures of the write-up (run after run_all.py):  python report/make_figures.py
 
-fig_retrieval.png  same text queries, top-3 images for the Transformer and the bag of
+fig_retrieval.png  two text queries that the bag of words gets wrong, top-3 images for the Transformer and the bag of
                    words (seed 0, gallery 0 of evaluate.py). Green frame = correct image.
 fig_two_held.png   unseen colour swap on images with TWO held-out objects: the hardest
                    examples for plateau30_hn (seed 0), with the scores of both models.
@@ -36,7 +36,7 @@ def frame(ax, ok: bool):
         sp.set_edgecolor("limegreen" if ok else "red"); sp.set_linewidth(3 if ok else 1)
 
 
-def fig_retrieval(n_ok=1, n_fail=2, k=3):
+def fig_retrieval(n_ok=0, n_fail=2, k=3):
     images, scenes = load_split(DATA_DIR, "test_seen")
     g = make_galleries(scenes)[0]
     models = {"Transformer": load_model("transformer_seed0"), "Bag of words": load_model("bow_seed0")}
