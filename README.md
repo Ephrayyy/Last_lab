@@ -10,14 +10,18 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-This generates the data, trains the 18 models (6 configurations × seeds 0, 1, 2) on CPU,
-and runs every evaluation. It then writes the tables of the write-up to `results/summary.md`.
-It takes about 1h25 on a laptop CPU, and each model trains in 2 to 6 minutes. All random
-generators are seeded. A full run from an empty folder gave a `summary.md` identical to
-the one submitted.
+This generates the data, trains any of the 18 models (6 configurations × seeds 0, 1, 2) that is
+missing from `runs/`, runs every evaluation and writes the tables of the write-up to
+`results/summary.md`. The 18 trained models are included, so by default they are reused and
+the reported numbers come out the same, in about 1 minute.
+
+Retraining everything (`--force`) takes about 1h25 on a laptop CPU, 2 to 6 minutes per model.
+All random generators are seeded, but floating-point rounding depends on the machine and the
+number of CPU threads, so retrained models can give slightly different numbers. The `plateau30`
+models are the most sensitive: a seed may or may not escape the plateau.
 
 ```bash
-python run_all.py --eval-only   # reuse the trained models in runs/, only evaluate (~30 s)
+python run_all.py --eval-only   # reuse the trained models in runs/, only evaluate (~1 min)
 python run_all.py --force       # retrain everything even if runs/ exists
 ```
 

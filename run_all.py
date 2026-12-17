@@ -12,9 +12,10 @@ Steps
   5. Tables for the write-up (mean ± std over seeds, per seed) -> results/summary.md
 
 Each training run takes about 2 min (10 epochs) or 6 min (30 epochs) on a laptop CPU;
-the whole script about 1h30. Every random number generator is seeded, so the numbers
-are the same at every run on the same machine (CPU floating point may differ in the
-last digits across processors / PyTorch versions).
+the whole script about 1h30. Trained models already in runs/ are reused, which gives back
+the reported numbers. Every random number generator is seeded, but retraining depends on
+floating-point rounding (processor, PyTorch version, number of threads), so retrained models
+can give different numbers, above all the plateau30 ones.
 """
 
 from __future__ import annotations
